@@ -5,6 +5,12 @@
     <title>Radar Titulados - UMSS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Asegurarnos de que el canvas no tenga filtros que lo hagan borroso */
+        #radarChart {
+            image-rendering: -webkit-optimize-contrast;
+        }
+    </style>
 </head>
 <body class="bg-gray-100 text-gray-800 font-sans min-h-screen">
 
@@ -23,8 +29,8 @@
         <div class="bg-white p-4 rounded-lg shadow-md mb-6 border-t-4 border-blue-500">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
                 <div>
-                    <label class="block text-sm font-bold mb-1">Variable 1 (Filas):</label>
-                    <select id="var1" class="w-full border rounded p-2">
+                    <label class="block text-sm font-bold mb-1 text-blue-900">Variable 1 (Filas):</label>
+                    <select id="var1" class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="GÉNERO">Género</option>
                         <option value="EDAD">Edad</option>
                         <option value="SITUACIÓN LABORAL ACTUAL">Situación Laboral</option>
@@ -33,8 +39,8 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-bold mb-1">Variable 2 (Columnas):</label>
-                    <select id="var2" class="w-full border rounded p-2">
+                    <label class="block text-sm font-bold mb-1 text-blue-900">Variable 2 (Columnas):</label>
+                    <select id="var2" class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="EN CUÁL DE LAS SIGUIENTES ÁREAS">Área de Interés</option>
                         <option value="DONDE HA CURSADO">Institución de Posgrado</option>
                         <option value="FUENTE DE FINANCIAMIENTO">Fuente de Financiamiento</option>
@@ -43,7 +49,7 @@
                     </select>
                 </div>
                 <div>
-                    <button onclick="actualizarRadar()" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition w-full font-bold shadow">
+                    <button onclick="actualizarRadar()" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition w-full font-bold shadow-lg transform active:scale-95">
                         📡 Actualizar Radar
                     </button>
                 </div>
@@ -51,8 +57,8 @@
         </div>
 
         <!-- Gráfico de Radar -->
-        <div class="bg-white p-6 rounded-lg shadow-md mb-10">
-            <h3 class="font-bold mb-4 text-center text-blue-900">Diagrama de Radar: Observado vs Esperado</h3>
+        <div class="bg-white p-6 rounded-xl shadow-lg mb-10 border border-gray-200">
+            <h3 class="font-bold mb-4 text-center text-blue-900 text-lg">Diagrama de Radar: Observado vs Esperado</h3>
             <div class="relative h-96">
                 <canvas id="radarChart"></canvas>
             </div>
@@ -63,8 +69,10 @@
     </main>
 
     <script>
-        Chart.defaults.color = '#111827';
+        Chart.defaults.color = '#1e3a8a'; // Color base azul oscuro
         Chart.defaults.font.size = 12;
+        // FORZAMOS UNA FUENTE ESTÁNDAR DEL SISTEMA PARA EVITAR BORROSIDAD
+        Chart.defaults.font.family = "Arial, Helvetica, sans-serif"; 
         let chartRadar;
 
         function actualizarRadar() {
@@ -80,41 +88,91 @@
                         type: 'radar',
                         data: {
                             labels: data.labels,
-                                                        datasets: [
+                            datasets: [
                                 {
                                     label: 'Frecuencia Observada (Real)',
                                     data: data.observados,
-                                    backgroundColor: 'rgba(59, 130, 246, 0.15)',
-                                    borderColor: 'rgba(59, 130, 246, 1)',
-                                    pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                                    backgroundColor: 'rgba(59, 130, 246, 0.25)',
+                                    borderColor: 'rgba(37, 99, 235, 1)',
+                                    pointBackgroundColor: 'rgba(37, 99, 235, 1)',
+                                    pointBorderColor: '#ffffff',
+                                    pointBorderWidth: 2,
                                     pointRadius: 5,
-                                    borderWidth: 2
+                                    pointHoverRadius: 7,
+                                    borderWidth: 2.5
                                 },
                                 {
                                     label: 'Frecuencia Esperada (H0)',
                                     data: data.esperados,
-                                    backgroundColor: 'rgba(239, 68, 68, 0.05)',
-                                    borderColor: 'rgba(239, 68, 68, 1)',
-                                    pointBackgroundColor: 'rgba(239, 68, 68, 1)',
+                                    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+                                    borderColor: 'rgba(220, 38, 38, 1)',
+                                    pointBackgroundColor: 'rgba(220, 38, 38, 1)',
+                                    pointBorderColor: '#ffffff',
+                                    pointBorderWidth: 2,
                                     pointRadius: 6,
+                                    pointHoverRadius: 8,
                                     borderWidth: 3,
-                                    borderDash: [8, 4], // Línea más punteada
-                                    order: 0 // Se dibuja ENCIMA de la azul
+                                    borderDash: [6, 6],
+                                    order: 0
                                 }
                             ]
                         },
                         options: {
                             responsive: true,
                             maintainAspectRatio: false,
+                            animation: {
+                                duration: 1500,
+                                easing: 'easeOutQuart'
+                            },
                             scales: {
                                 r: {
                                     beginAtZero: true,
                                     suggestedMax: 50,
-                                    ticks: { stepSize: 10 }
+                                    ticks: { 
+                                        stepSize: 10,
+                                        backdropColor: 'transparent',
+                                        color: '#3b82f6', 
+                                        font: { size: 12, weight: 'bold', family: 'Arial, sans-serif' }
+                                    },
+                                    grid: { 
+                                        color: '#cbd5e1' // Un poco más oscuro para mejor contraste
+                                    },
+                                    angleLines: { 
+                                        color: '#cbd5e1' 
+                                    },
+                                    pointLabels: {
+                                        // CONFIGURACIÓN CLAVE PARA QUE NO SE VEA BORROSO
+                                        font: { 
+                                            size: 13, // Un poco más grande
+                                            weight: 'bold', // Texto grueso (ayuda mucho a la nitidez)
+                                            family: 'Arial, Helvetica, sans-serif' 
+                                        },
+                                        color: '#1e293b', // Gris muy oscuro (casi negro, pero más suave)
+                                        padding: 20 // Más espacio para que no choquen las letras
+                                    }
                                 }
                             },
                             plugins: {
-                                legend: { position: 'bottom' }
+                                legend: { 
+                                    position: 'bottom',
+                                    labels: {
+                                        usePointStyle: true,
+                                        pointStyle: 'circle',
+                                        color: '#1e3a8a', 
+                                        font: { size: 13, weight: 'bold', family: 'Arial, sans-serif' },
+                                        padding: 25
+                                    }
+                                },
+                                tooltip: {
+                                    backgroundColor: 'rgba(30, 58, 138, 0.95)',
+                                    titleColor: '#ffffff',
+                                    bodyColor: '#e2e8f0',
+                                    padding: 12,
+                                    cornerRadius: 8,
+                                    displayColors: true,
+                                    titleFont: { size: 14, weight: 'bold' },
+                                    bodyFont: { size: 13 }
+                                }
                             }
                         }
                     });

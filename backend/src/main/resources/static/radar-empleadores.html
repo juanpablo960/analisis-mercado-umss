@@ -15,7 +15,7 @@
         </div>
     </nav>
 
-    <main class="container mx-auto p-6 max-w-5xl">
+    <main class="container mx-auto p-6 max-w-6xl">
         <h2 class="text-2xl font-bold mb-2">Análisis de Radar - Empleadores</h2>
         <p class="text-gray-600 mb-6 text-sm">Compara las frecuencias observadas vs. las esperadas para detectar patrones de dependencia.</p>
 
@@ -50,19 +50,26 @@
 
         <!-- Gráfico de Radar -->
         <div class="bg-white p-6 rounded-lg shadow-md mb-10">
-            <h3 class="font-bold mb-4 text-center text-green-900">Diagrama de Radar: Observado vs Esperado</h3>
-            <div class="relative h-96">
+            <h3 class="font-bold mb-4 text-center text-green-900 text-lg">Diagrama de Radar: Observado vs Esperado</h3>
+            
+            <!-- Aumentamos altura y aseguramos buen espacio -->
+            <div class="relative h-[550px] w-full mx-auto">
                 <canvas id="radarChart"></canvas>
             </div>
-            <p class="text-xs text-gray-500 mt-4 text-center">
+            
+            <p class="text-xs text-gray-500 mt-6 text-center">
                 <strong>Interpretación:</strong> Si las líneas azul (Observado) y roja (Esperado) están cerca, confirma la independencia estadística. Si se separan, indica una relación entre las variables.
             </p>
         </div>
     </main>
 
     <script>
-        Chart.defaults.color = '#111827';
-        Chart.defaults.font.size = 12;
+        // Configuración global de Chart.js para que el texto sea más nítido
+        Chart.defaults.color = '#111827'; // Color de texto casi negro
+        Chart.defaults.font.family = "'Inter', 'Helvetica', 'Arial', sans-serif";
+        Chart.defaults.font.size = 13; // Tamaño de letra global más grande
+        Chart.defaults.font.weight = '600'; // Semi-negrita para mejor lectura
+
         let chartRadar;
 
         function actualizarRadar() {
@@ -74,45 +81,97 @@
                 .then(data => {
                     if (chartRadar) chartRadar.destroy();
 
+                    // Acortar etiquetas largas
+                    const etiquetasAcortadas = data.labels.map(label => {
+                        if (label.length > 18) return label.substring(0, 16) + '...';
+                        return label;
+                    });
+
                     chartRadar = new Chart(document.getElementById('radarChart').getContext('2d'), {
                         type: 'radar',
                         data: {
-                            labels: data.labels,
-                                                       datasets: [
+                            labels: etiquetasAcortadas,
+                            datasets: [
                                 {
                                     label: 'Frecuencia Observada (Real)',
                                     data: data.observados,
-                                    backgroundColor: 'rgba(59, 130, 246, 0.15)',
-                                    borderColor: 'rgba(59, 130, 246, 1)',
-                                    pointBackgroundColor: 'rgba(59, 130, 246, 1)',
-                                    pointRadius: 5,
-                                    borderWidth: 2
+                                    backgroundColor: 'rgba(59, 130, 246, 0.25)', // Fondo azul un poco más visible
+                                    borderColor: 'rgba(37, 99, 235, 1)', // Azul más fuerte
+                                    pointBackgroundColor: 'rgba(37, 99, 235, 1)',
+                                    pointBorderColor: '#ffffff', // Borde blanco en los puntos
+                                    pointBorderWidth: 2,
+                                    pointRadius: 5, // Puntos más grandes
+                                    pointHoverRadius: 7,
+                                    borderWidth: 2.5 // Línea más gruesa
                                 },
                                 {
                                     label: 'Frecuencia Esperada (H0)',
                                     data: data.esperados,
-                                    backgroundColor: 'rgba(239, 68, 68, 0.05)',
-                                    borderColor: 'rgba(239, 68, 68, 1)',
-                                    pointBackgroundColor: 'rgba(239, 68, 68, 1)',
-                                    pointRadius: 6,
-                                    borderWidth: 3,
-                                    borderDash: [8, 4], // Línea más punteada
-                                    order: 0 // Se dibuja ENCIMA de la azul
+                                    backgroundColor: 'rgba(239, 68, 68, 0.0)',
+                                    borderColor: 'rgba(220, 38, 38, 1)', // Rojo más fuerte
+                                    pointBackgroundColor: 'rgba(220, 38, 38, 1)',
+                                    pointBorderColor: '#ffffff',
+                                    pointBorderWidth: 2,
+                                    pointRadius: 4,
+                                    borderWidth: 2.5,
+                                    borderDash: [5, 5], 
+                                    order: 0 
                                 }
                             ]
                         },
-                                                options: {
+                        options: {
                             responsive: true,
                             maintainAspectRatio: false,
+                            layout: {
+                                padding: 30 // Más margen para que las letras no toquen los bordes
+                            },
                             scales: {
                                 r: {
                                     beginAtZero: true,
-                                    suggestedMax: 50, // Escala máxima para que se vea bien
-                                    ticks: { stepSize: 10 }
+                                    suggestedMax: 70,
+                                    ticks: { 
+                                        stepSize: 10,
+                                        font: { size: 12, weight: 'bold' },
+                                        color: '#4B5563' // Gris oscuro para los números del centro
+                                    },
+                                    grid: {
+                                        color: 'rgba(156, 163, 175, 0.4)', // Líneas de la telaraña un poco más visibles
+                                        lineWidth: 1.5
+                                    },
+                                    angleLines: {
+                                        color: 'rgba(156, 163, 175, 0.4)',
+                                        lineWidth: 1.5
+                                    },
+                                    pointLabels: {
+                                        font: {
+                                            size: 13, // Letra de las áreas más grande
+                                            weight: '800', // Extra negrita
+                                            family: "'Inter', sans-serif"
+                                        },
+                                        color: '#1F2937' // Casi negro para máximo contraste
+                                    }
                                 }
                             },
                             plugins: {
-                                legend: { position: 'bottom' }
+                                legend: { 
+                                    position: 'bottom',
+                                    labels: {
+                                        font: { size: 14, weight: 'bold' },
+                                        usePointStyle: true,
+                                        padding: 20
+                                    }
+                                },
+                                tooltip: {
+                                    backgroundColor: 'rgba(17, 24, 39, 0.9)',
+                                    titleFont: { size: 14, weight: 'bold' },
+                                    bodyFont: { size: 13 },
+                                    padding: 10,
+                                    callbacks: {
+                                        title: function(context) {
+                                            return data.labels[context[0].dataIndex]; // Muestra el nombre completo
+                                        }
+                                    }
+                                }
                             }
                         }
                     });

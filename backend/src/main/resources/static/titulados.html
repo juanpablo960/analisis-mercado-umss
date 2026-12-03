@@ -8,7 +8,8 @@
 </head>
 <body class="bg-gray-100 text-gray-800 font-sans min-h-screen">
 
-        <nav class="bg-blue-900 text-white p-4 shadow-md relative z-50">
+    <!-- ================= NAV BAR CORREGIDO ================= -->
+    <nav class="bg-blue-900 text-white p-4 shadow-md relative z-50">
         <div class="container mx-auto flex justify-between items-center">
             <!-- Logo / Título -->
             <h1 class="text-xl font-bold">Sistema de Análisis (ARCUSUR)</h1>
@@ -25,36 +26,47 @@
                 </a>
 
                 <!-- Dropdown Titulados -->
-                <div class="absolute left-0 mt-2 w-56 bg-white text-gray-800 rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-    <a href="titulados.html" class="block px-4 py-2 hover:bg-gray-100 rounded-t-md">Dashboard</a>
-    <a href="lista-titulados.html" class="block px-4 py-2 hover:bg-gray-100">Lista de Titulados</a>
-    <a href="reportes-dinamicos.html" class="block px-4 py-2 hover:bg-gray-100 font-bold text-blue-600">Reportes Dinámicos</a>
-    <a href="cruce.html" class="block px-4 py-2 hover:bg-gray-100 font-bold text-yellow-600">Cruce de Datos</a>
-    <a href="radar-titulados.html" class="block px-4 py-2 hover:bg-gray-100 font-bold text-purple-600">Gráfico de Radar</a>
-    <a href="monte-carlo.html" class="block px-4 py-2 hover:bg-gray-100 font-bold text-indigo-600">Simulación Monte Carlo</a>
-    <a href="tir.html" class="block px-4 py-2 hover:bg-gray-100 rounded-b-md font-bold text-green-600">Simulación TIR</a>
-    <a href="analisis-univariado.html" class="block px-4 py-2 hover:bg-gray-100 font-bold text-indigo-600">Análisis Univariado</a>
-    <a href="tablas-frecuencia.html" class="block px-4 py-2 hover:bg-gray-100 font-bold text-teal-600">Tablas de Frecuencia</a>
-    <a href="analisis-contingencia.html" class="block px-4 py-2 hover:bg-gray-100 font-bold text-red-600">Análisis de Contingencia</a>
-</div>
+                <div class="relative group py-2">
+                    <!-- Este botón se mantiene resaltado en azul porque estamos en una página de Titulados -->
+                    <button class="font-bold bg-blue-700 px-3 py-1.5 rounded flex items-center gap-1 focus:outline-none">
+                        Titulados ▼
+                    </button>
+                    <div class="absolute left-0 mt-2 w-56 bg-white text-gray-800 rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <!-- Clase base para todos los enlaces del menú -->
+                        <a href="titulados.html" class="menu-item block px-4 py-2 hover:bg-gray-100 rounded-t-md">Dashboard</a>
+                        <a href="lista-titulados.html" class="menu-item block px-4 py-2 hover:bg-gray-100">Lista de Titulados</a>
+                        <a href="reportes-dinamicos.html" class="menu-item block px-4 py-2 hover:bg-gray-100">Reportes Dinámicos</a>
+                        <a href="cruce.html" class="menu-item block px-4 py-2 hover:bg-gray-100">Cruce de Datos</a>
+                        <a href="analisis-contingencia.html" class="menu-item block px-4 py-2 hover:bg-gray-100">Análisis de Contingencia</a>
+                        <a href="radar-titulados.html" class="menu-item block px-4 py-2 hover:bg-gray-100">Gráfico de Radar</a>
+                        <a href="analisis-univariado.html" class="menu-item block px-4 py-2 hover:bg-gray-100">Análisis Univariado</a>
+                        <a href="tablas-frecuencia.html" class="menu-item block px-4 py-2 hover:bg-gray-100">Tablas de Frecuencia</a>
+                        <!--<a href="monte-carlo.html" class="menu-item block px-4 py-2 hover:bg-gray-100">Simulación Monte Carlo</a> -->
+                        <!-- <a href="tir.html" class="menu-item block px-4 py-2 hover:bg-gray-100 rounded-b-md">Simulación TIR</a>-->
+                    </div>
+                </div>
 
                 <!-- Dropdown Empleadores -->
                 <div class="relative group py-2">
-                    <!-- Si estás en una página de Empleadores, agrégale la clase bg-blue-700 px-3 py-1 rounded a este button -->
                     <button class="hover:underline flex items-center gap-1 focus:outline-none">
                         Empleadores ▼
                     </button>
                     <div class="absolute left-0 mt-2 w-56 bg-white text-gray-800 rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                         <a href="empleadores.html" class="block px-4 py-2 hover:bg-gray-100 rounded-t-md">Dashboard</a>
                         <a href="lista-empleadores.html" class="block px-4 py-2 hover:bg-gray-100">Lista de Empresas</a>
-                        <a href="reportes-empleadores.html" class="block px-4 py-2 hover:bg-gray-100 font-bold text-green-600">Reportes Dinámicos</a>
-                        <a href="cruce-empleadores.html" class="block px-4 py-2 hover:bg-gray-100 rounded-b-md font-bold text-yellow-600">Cruce de Datos</a>
+                        <a href="reportes-empleadores.html" class="block px-4 py-2 hover:bg-gray-100">Reportes Dinámicos</a>
+                        <a href="cruce-empleadores.html" class="block px-4 py-2 hover:bg-gray-100">Cruce de Datos</a>
+                        <a href="analisis-contingencia-empleadores.html" class="block px-4 py-2 hover:bg-gray-100">Análisis de Contingencia</a>
+                        <a href="radar-empleadores.html" class="block px-4 py-2 hover:bg-gray-100">Gráfico de Radar</a>
+                        <a href="analisis-univariado-empleadores.html" class="block px-4 py-2 hover:bg-gray-100">Análisis Univariado</a>
+                        <a href="tablas-frecuencia-empleadores.html" class="block px-4 py-2 hover:bg-gray-100 rounded-b-md">Tablas de Frecuencia</a>
                     </div>
                 </div>
             </div>
         </div>
     </nav>
 
+    <!-- ================= CONTENIDO PRINCIPAL ================= -->
     <main class="container mx-auto p-6">
         <h2 class="text-2xl font-semibold mb-6 text-blue-900">Dashboard de Análisis de Mercado - Titulados</h2>
         
@@ -137,13 +149,29 @@
                 </tbody>
             </table>
         </div>
-
-        <div class="text-center mb-10">
-            <a href="index.html" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 transition text-sm">&larr; Volver al inicio</a>
-        </div>
     </main>
 
+    <!-- ================= SCRIPTS ================= -->
     <script>
+        // --- 1. Lógica del menú dinámico ---
+        document.addEventListener("DOMContentLoaded", function() {
+            // Obtener el nombre de la página actual (ej. "titulados.html")
+            const path = window.location.pathname.split("/").pop();
+            
+            // Buscar todos los enlaces del menú con la clase "menu-item"
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            menuItems.forEach(item => {
+                // Si el enlace (href) coincide con la página actual
+                if (item.getAttribute('href') === path) {
+                    // Le aplicamos el fondo azul claro, texto azul y negrita
+                    item.classList.add('bg-blue-50', 'text-blue-700', 'font-bold');
+                    // Si quieres una barra lateral, podrías agregar: item.classList.add('border-l-4', 'border-blue-600');
+                }
+            });
+        });
+
+        // --- 2. Lógica de Gráficos ---
         Chart.defaults.color = '#111827';
         Chart.defaults.font.size = 13;
         Chart.defaults.font.weight = 'bold';
@@ -151,7 +179,6 @@
         fetch('/api/analisis/dashboard-titulados')
             .then(res => res.json())
             .then(data => {
-                // Llenar Tarjetas
                 document.getElementById('kpiTotal').innerText = data.total_titulados;
                 document.getElementById('kpiEdadMedia').innerText = data.edad_media;
                 document.getElementById('kpiEdadMediana').innerText = data.edad_mediana;
@@ -161,7 +188,6 @@
                 document.getElementById('kpiSatisfaccion').innerText = data.promedio_satisfaccion + " / 5";
                 document.getElementById('kpiPosgrado').innerText = data.tasa_interes_posgrado + " %";
 
-                // Llenar Tabla de Interpretación
                 document.getElementById('tablaInterpretacion').innerHTML = `
                     <tr><td class="py-2 px-4 font-bold">Total Titulados</td><td class="py-2 px-4">La muestra actual analizada en el sistema.</td></tr>
                     <tr><td class="py-2 px-4 font-bold">Edad Media</td><td class="py-2 px-4">El promedio de edad de los encuestados.</td></tr>
@@ -173,7 +199,6 @@
                     <tr><td class="py-2 px-4 font-bold">Interés en Posgrado</td><td class="py-2 px-4">Porcentaje de titulados que desean continuar con estudios de posgrado.</td></tr>
                 `;
 
-                // Gráficos
                 new Chart(document.getElementById('chartGenero').getContext('2d'), {
                     type: 'doughnut',
                     data: { labels: Object.keys(data.por_genero), datasets: [{ data: Object.values(data.por_genero), backgroundColor: ['#3B82F6', '#EC4899'] }] },
